@@ -1,0 +1,117 @@
+/* Grounded UI — typography tokens (Geist + Geist Mono, SIL OFL 1.1). Hand-maintained source; see scripts/build.ts. */
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --font-family-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-display-lg-size: 3rem; /* 48px */
+  --text-display-lg-line-height: 3.5rem; /* 56px */
+  --text-display-lg-weight: var(--font-weight-semibold);
+  --text-display-lg-tracking: -0.032em;
+  --text-display-lg: var(--text-display-lg-weight) var(--text-display-lg-size)/var(--text-display-lg-line-height) var(--font-family-sans);
+  --text-display-md-size: 2.25rem; /* 36px */
+  --text-display-md-line-height: 2.75rem; /* 44px */
+  --text-display-md-weight: var(--font-weight-semibold);
+  --text-display-md-tracking: -0.028em;
+  --text-display-md: var(--text-display-md-weight) var(--text-display-md-size)/var(--text-display-md-line-height) var(--font-family-sans);
+  --text-heading-xl-size: 1.875rem; /* 30px */
+  --text-heading-xl-line-height: 2.375rem; /* 38px */
+  --text-heading-xl-weight: var(--font-weight-semibold);
+  --text-heading-xl-tracking: -0.024em;
+  --text-heading-xl: var(--text-heading-xl-weight) var(--text-heading-xl-size)/var(--text-heading-xl-line-height) var(--font-family-sans);
+  --text-heading-lg-size: 1.5rem; /* 24px */
+  --text-heading-lg-line-height: 2rem; /* 32px */
+  --text-heading-lg-weight: var(--font-weight-semibold);
+  --text-heading-lg-tracking: -0.02em;
+  --text-heading-lg: var(--text-heading-lg-weight) var(--text-heading-lg-size)/var(--text-heading-lg-line-height) var(--font-family-sans);
+  --text-heading-md-size: 1.25rem; /* 20px */
+  --text-heading-md-line-height: 1.75rem; /* 28px */
+  --text-heading-md-weight: var(--font-weight-semibold);
+  --text-heading-md-tracking: -0.016em;
+  --text-heading-md: var(--text-heading-md-weight) var(--text-heading-md-size)/var(--text-heading-md-line-height) var(--font-family-sans);
+  --text-heading-sm-size: 1rem; /* 16px */
+  --text-heading-sm-line-height: 1.5rem; /* 24px */
+  --text-heading-sm-weight: var(--font-weight-semibold);
+  --text-heading-sm-tracking: -0.01em;
+  --text-heading-sm: var(--text-heading-sm-weight) var(--text-heading-sm-size)/var(--text-heading-sm-line-height) var(--font-family-sans);
+  --text-body-lg-size: 1rem; /* 16px */
+  --text-body-lg-line-height: 1.625rem; /* 26px */
+  --text-body-lg-weight: var(--font-weight-regular);
+  --text-body-lg-tracking: 0em;
+  --text-body-lg: var(--text-body-lg-weight) var(--text-body-lg-size)/var(--text-body-lg-line-height) var(--font-family-sans);
+  --text-body-md-size: 0.875rem; /* 14px */
+  --text-body-md-line-height: 1.375rem; /* 22px */
+  --text-body-md-weight: var(--font-weight-regular);
+  --text-body-md-tracking: 0em;
+  --text-body-md: var(--text-body-md-weight) var(--text-body-md-size)/var(--text-body-md-line-height) var(--font-family-sans);
+  --text-body-sm-size: 0.8125rem; /* 13px */
+  --text-body-sm-line-height: 1.25rem; /* 20px */
+  --text-body-sm-weight: var(--font-weight-regular);
+  --text-body-sm-tracking: 0em;
+  --text-body-sm: var(--text-body-sm-weight) var(--text-body-sm-size)/var(--text-body-sm-line-height) var(--font-family-sans);
+  --text-label-lg-size: 0.875rem; /* 14px */
+  --text-label-lg-line-height: 1.25rem; /* 20px */
+  --text-label-lg-weight: var(--font-weight-medium);
+  --text-label-lg-tracking: 0em;
+  --text-label-lg: var(--text-label-lg-weight) var(--text-label-lg-size)/var(--text-label-lg-line-height) var(--font-family-sans);
+  --text-label-md-size: 0.8125rem; /* 13px */
+  --text-label-md-line-height: 1.125rem; /* 18px */
+  --text-label-md-weight: var(--font-weight-medium);
+  --text-label-md-tracking: 0em;
+  --text-label-md: var(--text-label-md-weight) var(--text-label-md-size)/var(--text-label-md-line-height) var(--font-family-sans);
+  --text-label-sm-size: 0.75rem; /* 12px */
+  --text-label-sm-line-height: 1rem; /* 16px */
+  --text-label-sm-weight: var(--font-weight-medium);
+  --text-label-sm-tracking: 0.005em;
+  --text-label-sm: var(--text-label-sm-weight) var(--text-label-sm-size)/var(--text-label-sm-line-height) var(--font-family-sans);
+  --text-caption-md-size: 0.75rem; /* 12px */
+  --text-caption-md-line-height: 1rem; /* 16px */
+  --text-caption-md-weight: var(--font-weight-regular);
+  --text-caption-md-tracking: 0.005em;
+  --text-caption-md: var(--text-caption-md-weight) var(--text-caption-md-size)/var(--text-caption-md-line-height) var(--font-family-sans);
+  --text-caption-overline-size: 0.6875rem; /* 11px */
+  --text-caption-overline-line-height: 1rem; /* 16px */
+  --text-caption-overline-weight: var(--font-weight-medium);
+  --text-caption-overline-tracking: 0.06em;
+  --text-caption-overline: var(--text-caption-overline-weight) var(--text-caption-overline-size)/var(--text-caption-overline-line-height) var(--font-family-sans);
+  --text-code-md-size: 0.8125rem; /* 13px */
+  --text-code-md-line-height: 1.25rem; /* 20px */
+  --text-code-md-weight: var(--font-weight-regular);
+  --text-code-md-tracking: 0em;
+  --text-code-md: var(--text-code-md-weight) var(--text-code-md-size)/var(--text-code-md-line-height) var(--font-family-mono);
+  --text-code-sm-size: 0.75rem; /* 12px */
+  --text-code-sm-line-height: 1.125rem; /* 18px */
+  --text-code-sm-weight: var(--font-weight-regular);
+  --text-code-sm-tracking: 0em;
+  --text-code-sm: var(--text-code-sm-weight) var(--text-code-sm-size)/var(--text-code-sm-line-height) var(--font-family-mono);
+  --text-numeric-md-size: 0.875rem; /* 14px */
+  --text-numeric-md-line-height: 1.25rem; /* 20px */
+  --text-numeric-md-weight: var(--font-weight-medium);
+  --text-numeric-md-tracking: 0em;
+  --text-numeric-md: var(--text-numeric-md-weight) var(--text-numeric-md-size)/var(--text-numeric-md-line-height) var(--font-family-mono);
+}
+
+/* utility classes */
+.text-display-lg { font: var(--text-display-lg); letter-spacing: var(--text-display-lg-tracking); }
+.text-display-md { font: var(--text-display-md); letter-spacing: var(--text-display-md-tracking); }
+.text-heading-xl { font: var(--text-heading-xl); letter-spacing: var(--text-heading-xl-tracking); }
+.text-heading-lg { font: var(--text-heading-lg); letter-spacing: var(--text-heading-lg-tracking); }
+.text-heading-md { font: var(--text-heading-md); letter-spacing: var(--text-heading-md-tracking); }
+.text-heading-sm { font: var(--text-heading-sm); letter-spacing: var(--text-heading-sm-tracking); }
+.text-body-lg { font: var(--text-body-lg); letter-spacing: var(--text-body-lg-tracking); }
+.text-body-md { font: var(--text-body-md); letter-spacing: var(--text-body-md-tracking); }
+.text-body-sm { font: var(--text-body-sm); letter-spacing: var(--text-body-sm-tracking); }
+.text-label-lg { font: var(--text-label-lg); letter-spacing: var(--text-label-lg-tracking); }
+.text-label-md { font: var(--text-label-md); letter-spacing: var(--text-label-md-tracking); }
+.text-label-sm { font: var(--text-label-sm); letter-spacing: var(--text-label-sm-tracking); }
+.text-caption-md { font: var(--text-caption-md); letter-spacing: var(--text-caption-md-tracking); }
+.text-caption-overline { font: var(--text-caption-overline); letter-spacing: var(--text-caption-overline-tracking); text-transform: uppercase; }
+.text-code-md { font: var(--text-code-md); letter-spacing: var(--text-code-md-tracking); }
+.text-code-sm { font: var(--text-code-sm); letter-spacing: var(--text-code-sm-tracking); }
+.text-numeric-md { font: var(--text-numeric-md); letter-spacing: var(--text-numeric-md-tracking); font-variant-numeric: tabular-nums; }
+code, kbd, samp, pre { font-family: var(--font-family-mono); }

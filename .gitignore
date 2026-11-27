@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+.DS_Store
+*.log
+*.tgz
+# Copied from the repo root into each package by its prepack script (scripts/copy-license-files.mjs).
+packages/*/LICENSE
+packages/*/NOTICE
+packages/*/LICENSES-third-party.md

@@ -1,0 +1,6 @@
+/* Grounded UI — effect tokens. Hand-maintained source; scripts/build.ts composes it into dist/tokens.css. */
+/* Token names map 1:1 to CSS: shadow/md <-> --shadow-md. Colour = --color-shadow (semantic, light/dark). */
+:root, [data-brand], [data-theme], .light, .dark {
+  --shadow-sm: 0 1px 2px 0 var(--color-shadow); /* raised non-overlay surfaces */
+  --shadow-md: 0 4px 12px -2px var(--color-shadow), 0 2px 4px -2px var(--color-shadow); /* overlays: SelectContent, later Popover, Dialog, Toast */
+}

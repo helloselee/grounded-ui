@@ -1,0 +1,67 @@
+{
+  "name": "@grounded-ui/tokens",
+  "version": "1.0.0",
+  "description": "Grounded UI design tokens: CSS custom properties, a Tailwind CSS v4 theme and typed token names.",
+  "keywords": [
+    "grounded-ui",
+    "design-tokens",
+    "design-system",
+    "tailwindcss",
+    "tailwind-v4",
+    "css-variables",
+    "theme",
+    "dark-mode"
+  ],
+  "homepage": "https://groundedui.com",
+  "bugs": {
+    "url": "https://github.com/helloselee/grounded-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helloselee/grounded-ui.git",
+    "directory": "packages/tokens"
+  },
+  "license": "MIT",
+  "author": "XPND / Seungeun Lee",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./typography-utilities.css": "./dist/typography-utilities.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "LICENSES-third-party.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/copy-license-files.mjs",
+    "postpack": "node ../../scripts/copy-license-files.mjs --remove",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.3",
+    "@types/node": "^22.20.5",
+    "geist": "^1.9.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.0.5"
+  }
+}

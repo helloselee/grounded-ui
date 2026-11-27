@@ -1,0 +1,67 @@
+/*
+ * Grounded UI — component styles for Tailwind CSS v4.
+ * Usage (app CSS):  @import "tailwindcss";  @import "@grounded-ui/ui/styles.css";
+ */
+@import "@grounded-ui/tokens/tokens.css";
+@import "@grounded-ui/tokens/theme.css";
+
+/* Scan the built components for the class names they use. */
+@source "./dist";
+
+/* Hover only for enabled, non-loading controls, and only on devices that hover. */
+@custom-variant hover-enabled {
+  @media (hover: hover) {
+    &:not(:disabled):not([aria-disabled="true"]):hover {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* Spinner: one turn per --duration-shimmer / 2, linear (continuous rotation must not ease). */
+  --animate-spin: gui-spin calc(var(--duration-shimmer) / 2) linear infinite;
+  /* Spinner appear: fade in over --duration-base. */
+  --animate-fade-in: gui-fade-in var(--duration-base) var(--easing-standard) both;
+
+  @keyframes gui-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes gui-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes gui-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+/*
+ * Skeleton shimmer: bg/skeleton -> bg/subtle -> bg/skeleton sweeps left to right over --duration-shimmer.
+ * background-attachment: fixed gives every bar on the page one shared band, so a group never pulses out of sync.
+ * Reduced motion: static bg/skeleton fill, no sweep.
+ */
+@utility skeleton-shimmer {
+  background-color: var(--color-bg-skeleton);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-bg-skeleton) 0%,
+    var(--color-bg-subtle) 50%,
+    var(--color-bg-skeleton) 100%
+  );
+  background-size: 200% 100%;
+  background-attachment: fixed;
+  animation: gui-shimmer var(--duration-shimmer) var(--easing-standard) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+  }
+}

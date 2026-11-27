@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+
+# Do not install optional peers automatically (geist's `next` peer is not needed: only its font files are used).
+autoInstallPeers: false
+peerDependencyRules:
+  ignoreMissing:
+    - next
+
+onlyBuiltDependencies:
+  - esbuild

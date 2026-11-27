@@ -1,0 +1,16 @@
+Grounded UI
+
+The MIT License covers the Grounded UI Core source code and the documentation
+in this repository only. It does not license the name "Grounded UI", the
+Grounded UI logo, or other trademarks of XPND (엑스피엔디) or Seungeun Lee.
+
+You may say that your project uses Grounded UI Core. You may not use the
+Grounded UI name or logo in a way that suggests your project is official or
+endorsed, or as the name of a fork or competing product, without permission.
+For that, email hello@groundedui.com.
+
+Third-party software: Grounded UI Core bundles the Geist and Geist Mono fonts,
+which are licensed under the SIL Open Font License 1.1, not the MIT License.
+They ship in @grounded-ui/tokens under dist/fonts, with their license in
+dist/fonts/OFL.txt. See LICENSES-third-party.md for these fonts and for the
+licenses of the packages Grounded UI Core depends on.
