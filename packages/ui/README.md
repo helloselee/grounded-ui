@@ -86,5 +86,5 @@ React 19, Tailwind CSS 4, and TypeScript 5.0 or later if you use TypeScript.
 
 ## License
 
-MIT, see `LICENSE`. The Grounded UI name and logo are not covered by the MIT License, see `NOTICE`. See, for the dependencies and the bundled fonts (SIL OFL 1.1, in `@grounded-ui/tokens`),
-`LICENSES-third-party.md`.
+MIT, see `LICENSE`. The Grounded UI name and logo are not covered by the MIT License, see `NOTICE`. The licenses of the dependencies and of the bundled
+fonts (SIL OFL 1.1, shipped in `@grounded-ui/tokens`) are listed in `LICENSES-third-party.md`.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://groundedui.com
+    about: Guides, component docs and examples for Grounded UI.

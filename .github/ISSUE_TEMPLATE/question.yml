@@ -1,0 +1,35 @@
+name: Question
+description: Ask a question about using @grounded-ui/ui or @grounded-ui/tokens.
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the documentation at https://groundedui.com and search the existing issues before asking.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      description: Which package is your question about?
+      options:
+        - "@grounded-ui/ui"
+        - "@grounded-ui/tokens"
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you tried so far?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code sample
+      description: A short code sample that shows what you are working with, if relevant.
+      render: tsx
+    validations:
+      required: false
