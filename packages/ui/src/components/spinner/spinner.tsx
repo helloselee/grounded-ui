@@ -1,12 +1,9 @@
 import { cva } from "class-variance-authority";
 import type * as React from "react";
 import { cn } from "../../lib/cn.ts";
-import { useDeprecatedProp } from "../../lib/deprecated-prop.ts";
 
 export type SpinnerSize = "sm" | "md" | "lg";
 export type SpinnerVariant = "current" | "default" | "muted" | "primary" | "on-solid";
-/** @deprecated Use `SpinnerVariant`. */
-export type SpinnerTone = SpinnerVariant;
 
 const spinnerVariants = cva(
   // One turn per --duration-shimmer / 2 (800ms), linear. Reduced motion: one turn per --duration-shimmer.
@@ -31,8 +28,6 @@ export interface SpinnerProps extends Omit<React.ComponentPropsWithRef<"span">, 
   size?: SpinnerSize;
   /** `current` inherits the parent's text color. Named variants are for spinners that stand alone. */
   variant?: SpinnerVariant;
-  /** @deprecated Use `variant` (same values). Ignored when `variant` is set. Removed in the next major release. */
-  tone?: SpinnerVariant;
   /** Visually hidden text announced by the `role="status"` wrapper. */
   label?: string;
   /** Set by parents such as Button: renders `aria-hidden` with no status role or label. */
@@ -51,23 +46,15 @@ const CIRCUMFERENCE = 2 * Math.PI * R;
  */
 export function Spinner({
   size = "md",
-  variant,
-  tone,
+  variant = "current",
   label = "Loading",
   decorative = false,
   delay = false,
   className,
   ...props
 }: SpinnerProps) {
-  useDeprecatedProp(tone !== undefined, "Spinner", "tone", "variant");
-  const resolvedVariant = variant ?? tone ?? "current";
   const svg = (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={spinnerVariants({ size, variant: resolvedVariant })}
-    >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={spinnerVariants({ size, variant })}>
       <circle
         cx="12"
         cy="12"

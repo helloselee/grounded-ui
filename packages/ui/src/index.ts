@@ -159,7 +159,7 @@ export type {
   SourceChipSize,
 } from "./components/source-chip/source-chip.tsx";
 export { Spinner } from "./components/spinner/spinner.tsx";
-export type { SpinnerProps, SpinnerSize, SpinnerTone, SpinnerVariant } from "./components/spinner/spinner.tsx";
+export type { SpinnerProps, SpinnerSize, SpinnerVariant } from "./components/spinner/spinner.tsx";
 export { Textarea } from "./components/textarea/textarea.tsx";
 export type { TextareaProps, TextareaSize } from "./components/textarea/textarea.tsx";
 export { Toast, Toaster, ToastProvider, ToastViewport, useToast } from "./components/toast/toast.tsx";

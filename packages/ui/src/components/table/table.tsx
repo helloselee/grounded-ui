@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUp, ChevronsUpDown, RefreshCw } from "lucide-react";
 import * as React from "react";
 import { cn } from "../../lib/cn.ts";
-import { useDeprecatedProp } from "../../lib/deprecated-prop.ts";
 import { colorTransition, focusRing } from "../../lib/styles.ts";
 import { Badge } from "../badge/badge.tsx";
 import { IconButton } from "../icon-button/icon-button.tsx";
@@ -283,8 +282,6 @@ export type TableCellProps = Omit<React.ComponentPropsWithRef<"td">, "children">
     size?: TableSize;
     /** Short failure text in `danger-text`. Put the reason in a tooltip or a table-level message. */
     errorMessage?: string;
-    /** @deprecated Use `errorMessage`. Ignored when `errorMessage` is set. Removed in the next major release. */
-    errorText?: string;
     /** Renders `<th scope="row">` styled like a text cell, for the column that identifies the row. */
     rowHeader?: boolean;
   };
@@ -305,8 +302,7 @@ export function TableCell({
   kind = "text",
   state = "default",
   size = "md",
-  errorMessage,
-  errorText,
+  errorMessage = "Failed",
   onRetry,
   retryLabel,
   retrying = false,
@@ -320,8 +316,6 @@ export function TableCell({
   ref,
   ...props
 }: TableCellProps) {
-  useDeprecatedProp(errorText !== undefined, "TableCell", "errorText", "errorMessage");
-  const resolvedErrorMessage = errorMessage ?? errorText ?? "Failed";
   const Comp = rowHeader ? "th" : "td";
   const numeric = kind === "numeric";
   const cellRef = React.useRef<HTMLTableCellElement | null>(null);
@@ -359,7 +353,7 @@ export function TableCell({
   } else if (state === "error") {
     content = (
       <>
-        <span className="truncate text-danger-text">{resolvedErrorMessage}</span>
+        <span className="truncate text-danger-text">{errorMessage}</span>
         {onRetry && retryLabel ? (
           <IconButton
             variant="ghost"

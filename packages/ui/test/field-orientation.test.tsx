@@ -139,9 +139,9 @@ describe("Field orientation=horizontal with a RadioGroupItem", () => {
     expect(screen.getByRole("radio", { name: "Standard" }).id).toMatch(/^field/);
   });
 
-  it("rejects error and required on an item's Field", () => {
+  it("rejects errorMessage and required on an item's Field", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    for (const extra of [{ error: "x" }, { required: true }])
+    for (const extra of [{ errorMessage: "x" }, { required: true }])
       expect(() =>
         render(
           <RadioGroup aria-label="x">

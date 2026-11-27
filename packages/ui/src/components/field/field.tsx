@@ -1,7 +1,6 @@
 import * as LabelPrimitive from "@radix-ui/react-label";
 import * as React from "react";
 import { cn } from "../../lib/cn.ts";
-import { useDeprecatedProp } from "../../lib/deprecated-prop.ts";
 import { Checkbox } from "../checkbox/checkbox.tsx";
 import { DatePicker } from "../date-picker/date-picker.tsx";
 import { Input } from "../input/input.tsx";
@@ -17,14 +16,7 @@ type ControlSize = "sm" | "md" | "lg";
 /** Mark whichever is rarer in the form; never both on one field. */
 type FieldMark = { required?: boolean; optional?: false } | { required?: false; optional: true };
 /** A disabled field can't be corrected, so it can't show an error. */
-type FieldState =
-  | {
-      errorMessage?: string;
-      /** @deprecated Use `errorMessage`. Ignored when `errorMessage` is set. Removed in the next major release. */
-      error?: string;
-      disabled?: false;
-    }
-  | { errorMessage?: undefined; error?: undefined; disabled: true };
+type FieldState = { errorMessage?: string; disabled?: false } | { errorMessage?: undefined; disabled: true };
 
 /** What Field sets on its control. Select passes these on to its SelectTrigger, DatePicker puts them on its trigger. */
 interface ControlProps {
@@ -41,8 +33,6 @@ interface LabelledFieldBase {
   label: string;
   /** Help text: below the control (vertical) or under the label (horizontal). Hidden while an error shows. */
   description?: string;
-  /** @deprecated Use `description`. Ignored when `description` is set. Removed in the next major release. */
-  help?: string;
   className?: string;
 }
 
@@ -94,8 +84,6 @@ type ComposedFieldProps = {
   label?: undefined;
   description?: never;
   errorMessage?: never;
-  help?: never;
-  error?: never;
   required?: never;
   optional?: never;
   labelAccessory?: never;
@@ -212,6 +200,8 @@ function ComposedField({ orientation = "vertical", disabled: disabledProp, child
 function LabelledField(props: VerticalFieldProps | HorizontalFieldProps) {
   const {
     label,
+    description,
+    errorMessage,
     required = false,
     optional = false,
     orientation = "vertical",
@@ -220,10 +210,6 @@ function LabelledField(props: VerticalFieldProps | HorizontalFieldProps) {
     children,
     className,
   } = props;
-  useDeprecatedProp(props.help !== undefined, "Field", "help", "description");
-  useDeprecatedProp(props.error !== undefined, "Field", "error", "errorMessage");
-  const description = props.description ?? props.help;
-  const errorMessage = props.errorMessage ?? props.error;
   const set = useFieldSet();
   const disabled = !!props.disabled || !!set?.disabled;
   const child = React.Children.only(children);
