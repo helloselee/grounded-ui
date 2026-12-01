@@ -2,6 +2,8 @@
 
 [![npm: @grounded-ui/ui](https://img.shields.io/npm/v/@grounded-ui/ui?label=%40grounded-ui%2Fui)](https://www.npmjs.com/package/@grounded-ui/ui) [![npm: @grounded-ui/tokens](https://img.shields.io/npm/v/@grounded-ui/tokens?label=%40grounded-ui%2Ftokens)](https://www.npmjs.com/package/@grounded-ui/tokens) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+Designing in Figma? The same tokens and components are in the Grounded UI Figma kit: free [Lite](https://groundedui.com/lite) on Figma Community, and the full kit with agent guides at [groundedui.com/kit](https://groundedui.com/kit/?src=github).
+
 Free, open-source React components and design tokens for product UIs. Grounded UI is built for **React 19** and
 **Tailwind CSS v4** in the shadcn style (plain components, Tailwind classes, `className` to extend), on top of
 [Radix UI](https://www.radix-ui.com) primitives for accessibility. It is MIT licensed.
@@ -17,10 +19,9 @@ Light and dark themes ship in the tokens; switch with `data-theme="dark"` (or `c
 | [`@grounded-ui/ui`](packages/ui)         | 23 React components and the Tailwind CSS entry (`@grounded-ui/ui/styles.css`) |
 | [`@grounded-ui/tokens`](packages/tokens) | Design tokens: CSS custom properties, a Tailwind v4 theme, typed token names  |
 
-
 ## Components
 
-![Grounded UI components: buttons, form controls, badges, progress, card, empty state and table](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/components.png)
+![Grounded UI: design system and free React components, shown in light and dark](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/components.png)
 
 | Component  | Exports                                                                                                          |
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +51,6 @@ Light and dark themes ship in the tokens; switch with `data-theme="dark"` (or `c
 
 `@grounded-ui/ui` also exports `cn`, a `clsx` + `tailwind-merge` helper that knows the Grounded UI theme.
 
-
 ## Install
 
 ```sh
@@ -61,7 +61,6 @@ npm install @grounded-ui/ui
 
 `@grounded-ui/tokens` comes with it as a dependency. Your app provides `react` and `react-dom` (19) and
 Tailwind CSS v4.
-
 
 ## Tailwind CSS v4 setup
 
@@ -76,7 +75,6 @@ In your app's main CSS file, import Tailwind, then the Grounded UI styles:
 class names. The theme replaces Tailwind's default palette, spacing, radii and type scale with the Grounded UI tokens,
 so utilities use token names: `bg-bg-surface`, `text-fg-muted`, `p-12` (12px), `rounded-md`, `text-body-md`. See the
 [tokens README](packages/tokens/README.md#tailwind-utilities) for the full naming.
-
 
 ## Dark mode and rebranding
 
@@ -93,7 +91,6 @@ Themes are switched with attributes or classes on any ancestor, usually `<html>`
 - `data-brand` accepts `red`, `orange`, `amber`, `lime`, `green`, `teal`, `cyan`, `blue`, `violet` and `pink`. It can
   also be set on a single section of the page.
 - Tailwind's `dark:` variant follows the same `.dark` / `data-theme="dark"` switch.
-
 
 ## Example
 
@@ -132,7 +129,6 @@ export function NoInvoices() {
 
 `Field` wires the label, description and error message to its control (`id`, `aria-describedby`, `aria-invalid`).
 
-
 ## Tokens only
 
 The tokens work without the components:
@@ -170,7 +166,6 @@ cssVarRef("color/primary"); // "var(--color-primary)"
 `@grounded-ui/tokens/tokens.json` lists every token with its CSS variable and collection. See the
 [tokens README](packages/tokens/README.md).
 
-
 ## Requirements
 
 - React 19 and React DOM 19
@@ -178,12 +173,10 @@ cssVarRef("color/primary"); // "var(--color-primary)"
 - TypeScript 5.0 or later, if you use TypeScript
 - Node.js 22 or later to develop this repository
 
-
 ## Grounded UI Kit
 
-The paid [Grounded UI Kit](https://groundedui.com/kit) adds the full Figma file that matches these components and
+The paid [Grounded UI Kit](https://groundedui.com/kit/?src=github) adds the full Figma file that matches these components and
 tokens, and the agent guides.
-
 
 ## Development
 
@@ -205,11 +198,9 @@ the tarballs in a temporary project and imports and type-checks every entry.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs and request features.
 
-
 ## License
 
 [MIT](LICENSE), Copyright (c) 2026 XPND (엑스피엔디) / Seungeun Lee
-
 
 ### Name and logo
 
@@ -219,7 +210,6 @@ license the name "Grounded UI", the Grounded UI logo, or other trademarks of XPN
 You may say that your project uses Grounded UI Core. You may not use the Grounded UI name or logo in a way that
 suggests your project is official or endorsed, or as the name of a fork or competing product, without permission.
 For that, email hello@groundedui.com. See [NOTICE](NOTICE).
-
 
 ### Fonts and third-party software
 

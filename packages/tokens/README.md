@@ -2,6 +2,8 @@
 
 [![npm: @grounded-ui/tokens](https://img.shields.io/npm/v/@grounded-ui/tokens?label=%40grounded-ui%2Ftokens)](https://www.npmjs.com/package/@grounded-ui/tokens) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/helloselee/grounded-ui/blob/main/LICENSE)
 
+Figma kit with the same tokens: [groundedui.com/kit](https://groundedui.com/kit/?src=npm)
+
 Design tokens of [Grounded UI](https://groundedui.com): CSS custom properties, a Tailwind CSS v4 theme, a JSON list
 and typed token names. Free and open source (MIT). The Geist and Geist Mono fonts are bundled (SIL OFL 1.1).
 
