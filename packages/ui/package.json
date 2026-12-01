@@ -1,6 +1,6 @@
 {
   "name": "@grounded-ui/ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Grounded UI React components: React 19 + Tailwind CSS v4, shadcn-style, built on Radix.",
   "keywords": [
     "grounded-ui",
@@ -14,7 +14,7 @@
     "radix-ui",
     "shadcn"
   ],
-  "homepage": "https://groundedui.com",
+  "homepage": "https://groundedui.com/kit/",
   "bugs": {
     "url": "https://github.com/helloselee/grounded-ui/issues"
   },
@@ -61,7 +61,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@grounded-ui/tokens": "workspace:^",
+    "@grounded-ui/tokens": "workspace:^1.0.0",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-dialog": "^1.3.1",

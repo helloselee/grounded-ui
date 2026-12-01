@@ -3,6 +3,14 @@
 All notable changes to Grounded UI are documented here. Each package also has its own `CHANGELOG.md`. The project
 follows [Semantic Versioning](https://semver.org).
 
+## 1.0.1 (2026-12-01)
+
+Documentation-only release, so the npm package pages show the new READMEs. No code changes.
+
+- `@grounded-ui/ui` 1.0.1 and `@grounded-ui/tokens` 1.0.1: READMEs with images, badges and links to the Grounded UI
+  Figma kit.
+- The `homepage` field of both packages now points to [groundedui.com/kit](https://groundedui.com/kit/).
+
 ## 1.0.0 (2026-12-01)
 
 First public release of Grounded UI, free and open source under the MIT License.

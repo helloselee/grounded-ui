@@ -72,7 +72,7 @@ importers:
   packages/ui:
     dependencies:
       '@grounded-ui/tokens':
-        specifier: workspace:^
+        specifier: workspace:^1.0.0
         version: link:../tokens
       '@radix-ui/react-alert-dialog':
         specifier: ^1.2.1

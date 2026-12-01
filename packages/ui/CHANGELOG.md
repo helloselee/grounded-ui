@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-01)
+
+Documentation-only release. No code changes.
+
+- README: images, badges and links to the Grounded UI Figma kit.
+- `homepage` now points to [groundedui.com/kit](https://groundedui.com/kit/).
+
 ## 1.0.0 (2026-12-01)
 
 First public release.
