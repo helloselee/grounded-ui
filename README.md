@@ -21,7 +21,7 @@ Light and dark themes ship in the tokens; switch with `data-theme="dark"` (or `c
 
 ## Components
 
-![Grounded UI: buttons, dialog, badges, form fields and a toast in light and dark](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/components.png)
+![Grounded UI: design system and free React components, shown in light and dark](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/components.png)
 
 | Component  | Exports                                                                                                          |
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
