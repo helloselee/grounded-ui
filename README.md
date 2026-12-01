@@ -1,8 +1,16 @@
 # Grounded UI
 
+[![npm: @grounded-ui/ui](https://img.shields.io/npm/v/@grounded-ui/ui?label=%40grounded-ui%2Fui)](https://www.npmjs.com/package/@grounded-ui/ui) [![npm: @grounded-ui/tokens](https://img.shields.io/npm/v/@grounded-ui/tokens?label=%40grounded-ui%2Ftokens)](https://www.npmjs.com/package/@grounded-ui/tokens) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Free, open-source React components and design tokens for product UIs. Grounded UI is built for **React 19** and
 **Tailwind CSS v4** in the shadcn style (plain components, Tailwind classes, `className` to extend), on top of
 [Radix UI](https://www.radix-ui.com) primitives for accessibility. It is MIT licensed.
+
+![A settings screen built with Grounded UI components](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/example.png)
+
+Light and dark themes ship in the tokens; switch with `data-theme="dark"` (or `class="dark"`) on an ancestor.
+
+![The same settings card in the light and dark themes, side by side](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/light-dark.png)
 
 | Package                                  | What it is                                                                    |
 | ---------------------------------------- | ----------------------------------------------------------------------------- |
@@ -10,6 +18,8 @@ Free, open-source React components and design tokens for product UIs. Grounded U
 | [`@grounded-ui/tokens`](packages/tokens) | Design tokens: CSS custom properties, a Tailwind v4 theme, typed token names  |
 
 ## Components
+
+![Grounded UI components: buttons, form controls, badges, progress, card, empty state and table](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/components.png)
 
 | Component  | Exports                                                                                                          |
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
