@@ -2,6 +2,8 @@
 
 [![npm: @grounded-ui/ui](https://img.shields.io/npm/v/@grounded-ui/ui?label=%40grounded-ui%2Fui)](https://www.npmjs.com/package/@grounded-ui/ui) [![npm: @grounded-ui/tokens](https://img.shields.io/npm/v/@grounded-ui/tokens?label=%40grounded-ui%2Ftokens)](https://www.npmjs.com/package/@grounded-ui/tokens) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+Designing in Figma? The same tokens and components are in the Grounded UI Figma kit: free [Lite](https://groundedui.com/lite) on Figma Community, and the full kit with agent guides at [groundedui.com/kit](https://groundedui.com/kit/?src=github).
+
 Free, open-source React components and design tokens for product UIs. Grounded UI is built for **React 19** and
 **Tailwind CSS v4** in the shadcn style (plain components, Tailwind classes, `className` to extend), on top of
 [Radix UI](https://www.radix-ui.com) primitives for accessibility. It is MIT licensed.
@@ -173,7 +175,7 @@ cssVarRef("color/primary"); // "var(--color-primary)"
 
 ## Grounded UI Kit
 
-The paid [Grounded UI Kit](https://groundedui.com/kit) adds the full Figma file that matches these components and
+The paid [Grounded UI Kit](https://groundedui.com/kit/?src=github) adds the full Figma file that matches these components and
 tokens, and the agent guides.
 
 ## Development
