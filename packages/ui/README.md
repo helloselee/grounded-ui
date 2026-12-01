@@ -1,7 +1,11 @@
 # @grounded-ui/ui
 
+[![npm: @grounded-ui/ui](https://img.shields.io/npm/v/@grounded-ui/ui?label=%40grounded-ui%2Fui)](https://www.npmjs.com/package/@grounded-ui/ui) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/helloselee/grounded-ui/blob/main/LICENSE)
+
 React components of [Grounded UI](https://groundedui.com): React 19 + Tailwind CSS v4, shadcn-style, built on
 Radix UI. Free and open source (MIT).
+
+![A settings screen built with Grounded UI components](https://raw.githubusercontent.com/helloselee/grounded-ui/main/docs/images/example.png)
 
 ## Install
 
