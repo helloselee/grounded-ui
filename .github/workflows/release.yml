@@ -1,0 +1,123 @@
+name: Release
+
+# On every push to main: if both packages carry a version whose v<version> tag does not exist yet, create the annotated
+# tag, a GitHub release with the notes from CHANGELOG.md, and start publish.yml for that tag. Tags pushed with
+# GITHUB_TOKEN do not trigger other workflows, so the publish is started with workflow_dispatch instead.
+# Most merges are not releases: the tag already exists and the run exits without doing anything.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read package versions
+        id: version
+        run: |
+          set -euo pipefail
+          tokens_version=$(node -p "require('./packages/tokens/package.json').version")
+          ui_version=$(node -p "require('./packages/ui/package.json').version")
+          echo "@grounded-ui/tokens: $tokens_version"
+          echo "@grounded-ui/ui: $ui_version"
+          if [ "$tokens_version" != "$ui_version" ]; then
+            echo "::error::Package versions differ: packages/tokens is $tokens_version but packages/ui is $ui_version. Bump both to the same version."
+            exit 1
+          fi
+          tag="v$tokens_version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag already exists on the remote, nothing to release."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tag $tag does not exist yet, releasing $tokens_version."
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$tokens_version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Extract release notes from CHANGELOG.md
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          NOTES_FILE: ${{ runner.temp }}/release-notes.md
+        run: |
+          set -euo pipefail
+          node <<'EOF'
+          const fs = require("node:fs");
+          const version = process.env.VERSION;
+          const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+          const isHeading = (line) => /^##(\s|$)/.test(line);
+          const start = lines.findIndex(
+            (line) => line === `## ${version}` || line.startsWith(`## ${version} `),
+          );
+          if (start === -1) {
+            console.log(`::error::CHANGELOG.md has no "## ${version}" section. Add one before releasing.`);
+            process.exit(1);
+          }
+          let end = lines.findIndex((line, i) => i > start && isHeading(line));
+          if (end === -1) end = lines.length;
+          const body = lines.slice(start + 1, end).join("\n").trim();
+          if (!body) {
+            console.log(`::error::The "## ${version}" section of CHANGELOG.md is empty.`);
+            process.exit(1);
+          }
+          fs.writeFileSync(process.env.NOTES_FILE, body + "\n");
+          EOF
+
+          # Previous release: the highest existing v* tag that sorts below the new one.
+          previous=$( (git tag --list 'v*'; echo "$TAG") | sort -V -u | grep -x -B1 -F "$TAG" | grep -v -x -F "$TAG" || true)
+          if [ -n "$previous" ]; then
+            printf '\n**Full changelog**: %s/compare/%s...%s\n' "$REPO_URL" "$previous" "$TAG" >> "$NOTES_FILE"
+          fi
+
+          echo "Release notes:"
+          cat "$NOTES_FILE"
+
+      - name: Create and push tag
+        if: steps.version.outputs.release == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG" "$SHA"
+          git push origin "refs/tags/$TAG"
+
+      - name: Create GitHub release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          NOTES_FILE: ${{ runner.temp }}/release-notes.md
+        run: gh release create "$TAG" --title "$TAG" --notes-file "$NOTES_FILE" --verify-tag --latest
+
+      - name: Start npm publish
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh workflow run publish.yml --ref "$TAG" -f dry_run=false
+          echo "Started publish.yml on $TAG."

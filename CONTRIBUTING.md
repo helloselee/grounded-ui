@@ -38,13 +38,18 @@ them in a temporary project, and imports and type-checks every entry (TypeScript
 Releases are published to npm by `.github/workflows/publish.yml` with
 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC, with provenance). There is no npm token.
 
-1. Bump `version` in both `packages/tokens/package.json` and `packages/ui/package.json` (they must match) and update
-   the changelogs.
-2. Merge to `main`.
-3. Push a tag `vX.Y.Z` matching that version (`git tag vX.Y.Z && git push origin vX.Y.Z`). The workflow builds, tests,
-   checks the tag against both package versions, then packs and publishes `@grounded-ui/tokens` and then
-   `@grounded-ui/ui`. Or run the workflow manually from the Actions tab: `dry_run` is on by default, so untick it to
-   really publish.
+1. In a pull request, bump `version` in both `packages/tokens/package.json` and `packages/ui/package.json` (they must
+   match) and add a `## X.Y.Z` entry to the root `CHANGELOG.md` (and update the package changelogs).
+2. Merge to `main`. `.github/workflows/release.yml` sees that tag `vX.Y.Z` does not exist yet, creates it, creates the
+   GitHub release with the notes from that `CHANGELOG.md` section, and starts `publish.yml` on the tag. The publish
+   workflow builds, tests, checks the tag against both package versions, then packs and publishes `@grounded-ui/tokens`
+   and then `@grounded-ui/ui`. Merges that do not change the version do nothing.
+
+The release workflow fails if the two package versions differ or if `CHANGELOG.md` has no section for the version.
+
+Fallback: you can still push a tag `vX.Y.Z` matching the version by hand (`git tag vX.Y.Z && git push origin vX.Y.Z`),
+which triggers `publish.yml` directly (no GitHub release is created). Or run `publish.yml` manually from the Actions
+tab: `dry_run` is on by default, so untick it to really publish.
 
 A version that is already on npm is skipped, so a failed run can be rerun safely.
 
