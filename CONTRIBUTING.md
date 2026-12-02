@@ -40,12 +40,14 @@ Releases are published to npm by `.github/workflows/publish.yml` with
 
 1. In a pull request, bump `version` in both `packages/tokens/package.json` and `packages/ui/package.json` (they must
    match) and add a `## X.Y.Z` entry to the root `CHANGELOG.md` (and update the package changelogs).
-2. Merge to `main`. `.github/workflows/release.yml` sees that tag `vX.Y.Z` does not exist yet, creates it, creates the
-   GitHub release with the notes from that `CHANGELOG.md` section, and starts `publish.yml` on the tag. The publish
-   workflow builds, tests, checks the tag against both package versions, then packs and publishes `@grounded-ui/tokens`
-   and then `@grounded-ui/ui`. Merges that do not change the version do nothing.
+2. Merge to `main`. `.github/workflows/release.yml` checks the tag `vX.Y.Z`, the GitHub release and both npm packages
+   separately and does only what is missing: it creates and pushes the tag, creates the GitHub release with the notes
+   from that `CHANGELOG.md` section, and starts `publish.yml` on the tag. The publish workflow builds, tests, checks the
+   tag against both package versions, then packs and publishes `@grounded-ui/tokens` and then `@grounded-ui/ui`.
+   Merges that do not change the version find everything already in place and do nothing.
 
-The release workflow fails if the two package versions differ or if `CHANGELOG.md` has no section for the version.
+The release workflow fails if the two package versions differ, if `CHANGELOG.md` has no section for the version, or if
+`vX.Y.Z` already exists but points at a commit that is not on `main`'s history up to the merged commit.
 
 Fallback: you can still push a tag `vX.Y.Z` matching the version by hand (`git tag vX.Y.Z && git push origin vX.Y.Z`),
 which triggers `publish.yml` directly (no GitHub release is created). Or run `publish.yml` manually from the Actions
@@ -57,3 +59,19 @@ A real (non dry run) publish fails early unless the run is on `main` or a `v*` t
 
 One-time setup: on npmjs.com, each package (`@grounded-ui/tokens` and `@grounded-ui/ui`) needs a trusted publisher
 for GitHub Actions with the repository `helloselee/grounded-ui` and the workflow file `publish.yml`.
+
+### Recovering a failed release
+
+If the release workflow fails partway (for example the tag was pushed but the GitHub release or the publish start
+failed), fix the cause and run the Release workflow again: use "Re-run jobs" on the failed run or "Run workflow" on
+`main` in the Actions tab, or run `gh workflow run release.yml --ref main`. It skips whatever already exists and finishes
+the rest. If `publish.yml` itself failed, rerun that run instead (see above).
+
+As a last resort, do the remaining steps by hand for the existing tag `vX.Y.Z`:
+
+```sh
+gh release create vX.Y.Z --title vX.Y.Z --notes-file notes.md --verify-tag --latest
+gh workflow run publish.yml --ref vX.Y.Z -f dry_run=false
+```
+
+where `notes.md` holds the `## X.Y.Z` section of `CHANGELOG.md`.
