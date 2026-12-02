@@ -35,10 +35,10 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm 11.5.1 or newer.
+      # Trusted publishing needs npm 11.5.1 or newer; stay on npm 11 rather than whatever latest is.
       - name: Upgrade npm
         run: |
-          npm install -g npm@latest
+          npm install -g npm@^11.5.1
           npm --version
 
       - name: Install
@@ -67,6 +67,26 @@ jobs:
             fi
             echo "Tag $REF_NAME matches both packages."
           fi
+
+      # A real publish (tag push, or manual run with dry_run off) must come from main or a v* tag.
+      - name: Check ref allows publishing
+        env:
+          REF: ${{ github.ref }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: any ref is allowed ($REF)."
+            exit 0
+          fi
+          case "$REF" in
+            refs/heads/main | refs/tags/v*)
+              echo "Ref $REF is allowed to publish."
+              ;;
+            *)
+              echo "::error::Real publish is only allowed from refs/heads/main or a refs/tags/v* tag, not $REF. Rerun with dry_run on, or run from main or a v* tag."
+              exit 1
+              ;;
+          esac
 
       # tokens first: ui depends on it. pnpm pack rewrites workspace: ranges to real versions.
       - name: Publish packages

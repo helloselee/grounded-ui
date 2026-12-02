@@ -48,5 +48,7 @@ Releases are published to npm by `.github/workflows/publish.yml` with
 
 A version that is already on npm is skipped, so a failed run can be rerun safely.
 
+A real (non dry run) publish fails early unless the run is on `main` or a `v*` tag; dry runs work from any branch.
+
 One-time setup: on npmjs.com, each package (`@grounded-ui/tokens` and `@grounded-ui/ui`) needs a trusted publisher
 for GitHub Actions with the repository `helloselee/grounded-ui` and the workflow file `publish.yml`.
