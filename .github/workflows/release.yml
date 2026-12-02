@@ -1,9 +1,11 @@
 name: Release
 
-# On every push to main: if both packages carry a version whose v<version> tag does not exist yet, create the annotated
-# tag, a GitHub release with the notes from CHANGELOG.md, and start publish.yml for that tag. Tags pushed with
-# GITHUB_TOKEN do not trigger other workflows, so the publish is started with workflow_dispatch instead.
-# Most merges are not releases: the tag already exists and the run exits without doing anything.
+# On every push to main, make sure the version both packages carry is fully released: the annotated v<version> tag, a
+# GitHub release with the notes from CHANGELOG.md, and both packages on npm (by starting publish.yml for the tag). Each
+# of the three is checked on its own and only the missing ones are done, so a release that failed halfway is finished
+# by re-running this workflow. Tags pushed with GITHUB_TOKEN do not trigger other workflows, so the publish is started
+# with workflow_dispatch instead.
+# Most merges are not releases: the tag, the release and both npm versions already exist and the run does nothing.
 
 on:
   push:
@@ -41,19 +43,78 @@ jobs:
             echo "::error::Package versions differ: packages/tokens is $tokens_version but packages/ui is $ui_version. Bump both to the same version."
             exit 1
           fi
-          tag="v$tokens_version"
-          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
-            echo "Tag $tag already exists on the remote, nothing to release."
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "Tag $tag does not exist yet, releasing $tokens_version."
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          fi
           echo "version=$tokens_version" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "tag=v$tokens_version" >> "$GITHUB_OUTPUT"
 
+      - name: Check what is already released
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          # 1. Tag: if it is already on the remote, it must point at this commit or one of its ancestors.
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            git fetch --no-tags --force origin "refs/tags/$TAG:refs/tags/$TAG"
+            tag_commit=$(git rev-parse "refs/tags/$TAG^{commit}")
+            if ! git merge-base --is-ancestor "$tag_commit" "$SHA"; then
+              echo "::error::Tag $TAG already exists on the remote but points at $tag_commit, which is not $SHA or one of its ancestors. Fix or delete the tag by hand."
+              exit 1
+            fi
+            echo "Tag $TAG exists on the remote at $tag_commit, using it."
+            need_tag=false
+          else
+            echo "Tag $TAG does not exist on the remote yet."
+            need_tag=true
+          fi
+
+          # 2. GitHub release.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub release $TAG exists."
+            need_release=false
+          else
+            echo "GitHub release $TAG does not exist yet."
+            need_release=true
+          fi
+
+          # 3. npm: publish if either package is missing at this version. Depending on the npm version, a missing
+          # version is either an E404 error or empty output; any other error fails the run.
+          need_publish=false
+          for dir in packages/tokens packages/ui; do
+            name=$(node -p "require('./$dir/package.json').name")
+            err="$RUNNER_TEMP/npm-view.err"
+            if published=$(npm view "$name@$VERSION" version 2>"$err"); then
+              :
+            elif grep -q E404 "$err"; then
+              published=""
+            else
+              cat "$err" >&2
+              echo "::error::Could not check whether $name@$VERSION is on npm."
+              exit 1
+            fi
+            if [ "$published" = "$VERSION" ]; then
+              echo "$name@$VERSION is on npm."
+            else
+              echo "$name@$VERSION is not on npm yet."
+              need_publish=true
+            fi
+          done
+
+          {
+            echo "need_tag=$need_tag"
+            echo "need_release=$need_release"
+            echo "need_publish=$need_publish"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$need_tag" = false ] && [ "$need_release" = false ] && [ "$need_publish" = false ]; then
+            echo "$TAG is fully released, nothing to do."
+          fi
+
+      # Also runs when only the tag is missing, so a tag is never created for a version without a CHANGELOG section.
       - name: Extract release notes from CHANGELOG.md
-        if: steps.version.outputs.release == 'true'
+        if: steps.state.outputs.need_tag == 'true' || steps.state.outputs.need_release == 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.version.outputs.tag }}
@@ -93,7 +154,7 @@ jobs:
           cat "$NOTES_FILE"
 
       - name: Create and push tag
-        if: steps.version.outputs.release == 'true'
+        if: steps.state.outputs.need_tag == 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
           SHA: ${{ github.sha }}
@@ -105,15 +166,16 @@ jobs:
           git push origin "refs/tags/$TAG"
 
       - name: Create GitHub release
-        if: steps.version.outputs.release == 'true'
+        if: steps.state.outputs.need_release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
           NOTES_FILE: ${{ runner.temp }}/release-notes.md
         run: gh release create "$TAG" --title "$TAG" --notes-file "$NOTES_FILE" --verify-tag --latest
 
+      # publish.yml skips a package version that is already on npm, so starting it again after a partial publish is safe.
       - name: Start npm publish
-        if: steps.version.outputs.release == 'true'
+        if: steps.state.outputs.need_publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
