@@ -61,7 +61,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@grounded-ui/tokens": "workspace:^1.0.0",
+    "@grounded-ui/tokens": "workspace:^",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-dialog": "^1.3.1",
