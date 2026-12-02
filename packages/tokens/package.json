@@ -1,6 +1,6 @@
 {
   "name": "@grounded-ui/tokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Grounded UI design tokens: CSS custom properties, a Tailwind CSS v4 theme and typed token names.",
   "keywords": [
     "grounded-ui",
@@ -12,7 +12,7 @@
     "theme",
     "dark-mode"
   ],
-  "homepage": "https://groundedui.com",
+  "homepage": "https://groundedui.com/kit/",
   "bugs": {
     "url": "https://github.com/helloselee/grounded-ui/issues"
   },
