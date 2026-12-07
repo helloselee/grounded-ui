@@ -62,6 +62,10 @@ const colors: readonly SemanticColorToken[] = semanticColorTokens;
   a dark subtree: `class="light"` or `data-theme="light"`.
 - Brand: `data-brand="<hue>"` on any element, one of `red`, `orange`, `amber`, `lime`, `green`, `teal`, `cyan`,
   `blue`, `violet`, `pink`. The default brand is cyan with the stone neutral scale.
+- Custom brand: use your own `data-brand` value (for example `data-brand="acme"`) and set `--color-brand-1` …
+  `--color-brand-12`, `--color-brand-contrast`, `--color-brand-dark-1` … `--color-brand-dark-12` and
+  `--color-brand-dark-contrast` in a `[data-brand="acme"]` rule loaded after `tokens.css`. See
+  [Custom brand color](https://github.com/helloselee/grounded-ui#custom-brand-color) in the main README.
 - Components should use the semantic tokens (`color/bg/*`, `color/fg/*`, `color/border/*`, `color/primary*`,
   status colors) only; primitives (`color/cyan/9`, `color/neutral/2` …) are the scales they resolve to.
 
