@@ -92,6 +92,71 @@ Themes are switched with attributes or classes on any ancestor, usually `<html>`
   also be set on a single section of the page.
 - Tailwind's `dark:` variant follows the same `.dark` / `data-theme="dark"` switch.
 
+### Custom brand color
+
+To use your own brand color instead of a preset, pick a `data-brand` value that isn't one of the presets and set
+the brand scale for that value. Put the rule after the Grounded UI import. This example uses an indigo `acme` scale:
+
+```css
+@import "tailwindcss";
+@import "@grounded-ui/ui/styles.css";
+
+[data-brand="acme"] {
+  /* light */
+  --color-brand-1: #fcfdfe;
+  --color-brand-2: #f8f9ff;
+  --color-brand-3: #f0f3ff;
+  --color-brand-4: #e7ecff;
+  --color-brand-5: #dde4fe;
+  --color-brand-6: #ced7fe;
+  --color-brand-7: #b3c1ff;
+  --color-brand-8: #7382ed;
+  --color-brand-9: #5864d4;
+  --color-brand-10: #4d56c6;
+  --color-brand-11: #4c54c5;
+  --color-brand-12: #20255b;
+  --color-brand-contrast: #ffffff;
+  /* dark */
+  --color-brand-dark-1: #0e101a;
+  --color-brand-dark-2: #141727;
+  --color-brand-dark-3: #1a1e3e;
+  --color-brand-dark-4: #1f2452;
+  --color-brand-dark-5: #252b60;
+  --color-brand-dark-6: #2c3370;
+  --color-brand-dark-7: #384085;
+  --color-brand-dark-8: #535fb3;
+  --color-brand-dark-9: #545fcc;
+  --color-brand-dark-10: #5b67da;
+  --color-brand-dark-11: #9cacff;
+  --color-brand-dark-12: #dbe2ff;
+  --color-brand-dark-contrast: #ffffff;
+}
+```
+
+```html
+<html data-brand="acme" data-theme="dark">
+  ...
+</html>
+```
+
+- Set both scales in the same rule. `.dark` / `data-theme="dark"` picks the `-dark-` values, so dark mode needs no
+  separate selector. This works whether `data-brand` is on `<html>` or on a single section.
+- Order matters only on `<html>`: the default brand is set on `:root` with the same specificity, so a rule loaded
+  before the Grounded UI styles loses there. Don't set the variables on a plain class such as `.acme`. The semantic
+  colors are resolved on `:root` and on `[data-brand]` elements, so other elements inherit the colors already
+  resolved there and ignore the change.
+- The neutral scale stays the default stone. The presets also change `--color-neutral-*` and sometimes a status
+  scale (for example, `green` moves success to teal). Override those as well if your brand needs it.
+- The components use these steps: 9 for `primary` (solid fills and the outline badge's ring), 10 for `primary-hover`, 3 for `primary-subtle`, 11
+  for `primary-text` (text, outlines, the focus ring and some small fills), and `contrast` for `primary-foreground`
+  (text on step 9). The dark scale uses the same steps, and `brand-dark-contrast` is also the checked switch thumb.
+  Steps 1, 2, 4–8 and 12 aren't used by the components, but they're part of the token set, so fill them in as an
+  even light-to-dark ramp (dark-to-light for the dark scale).
+- Check contrast against the surfaces they sit on. `contrast` on step 9 and step 11 on the canvas, surface and
+  step 3 should each reach at least 4.5:1. The same applies to the dark values on the dark surfaces. A simple way to
+  get a scale is to keep a preset's lightness and chroma for each step in OKLCH and change only the hue; the example
+  above was made from `blue` this way. Then check contrast again.
+
 ## Example
 
 ```tsx
