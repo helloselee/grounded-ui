@@ -5,13 +5,20 @@ follows [Semantic Versioning](https://semver.org).
 
 ## 1.1.0 (2026-12-15)
 
-Feature release: new exports and a demos entry in `@grounded-ui/ui`. No breaking changes.
+Feature release: new exports, a demos entry and two Table additions in `@grounded-ui/ui`. No breaking changes.
 
 - `@grounded-ui/ui` 1.1.0:
   - Added: the `colorTransition` and `focusRing` class-string helpers are now exported from the package root.
   - Added: a new `@grounded-ui/ui/demos` entry with demo helpers for playgrounds and copy-in pattern demos:
     `DemoGroup`, `DemoStack`, `EXAMPLE_SCREENS`, `ExampleSideNav`, `ExampleTopBar` and the types `ExampleHref` and
     `ExampleScreen` (the example app's top bar and side nav, built on `AppTopBar` and `AppSideNav`).
+  - Added: Table cell kind `rich` (`<TableCell kind="rich">`) for block content laid out by your app's own styles:
+    lists, badges, inline code, links and wrapped text are rendered as given, directly in the cell, top-aligned and
+    wrapping. States `default` and `loading`.
+  - Added: Table scroll hint. While a wide table overflows, the scroll region (`[data-slot=table-container]`) carries
+    the boolean attributes `data-overflow-start` / `data-overflow-end` for the edges that hide content and a
+    decorative fade (`data-slot="table-scroll-hint-start"` / `-end`) shows at each of them. Measured after paint, so
+    server markup is unchanged.
 - `@grounded-ui/tokens` 1.1.0: no changes; version bump only, released in lockstep with `@grounded-ui/ui`.
 
 ## 1.0.1 (2026-12-01)
