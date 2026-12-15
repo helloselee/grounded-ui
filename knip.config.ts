@@ -22,7 +22,7 @@ const config: KnipConfig = {
       ],
     },
     "packages/ui": {
-      entry: ["src/index.ts"],
+      entry: ["src/index.ts", "src/demos.ts"],
     },
   },
 };

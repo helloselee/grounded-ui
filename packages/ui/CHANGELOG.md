@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (2026-12-15)
+
+Feature release. No breaking changes.
+
+- Added: the `colorTransition` and `focusRing` class-string helpers are now exported from the package root.
+- Added: a new `@grounded-ui/ui/demos` entry with demo helpers for playgrounds and copy-in pattern demos: `DemoGroup`,
+  `DemoStack`, `EXAMPLE_SCREENS`, `ExampleSideNav`, `ExampleTopBar` and the types `ExampleHref` and `ExampleScreen`
+  (the example app's top bar and side nav, built on `AppTopBar` and `AppSideNav`).
+
 ## 1.0.1 (2026-12-01)
 
 Documentation-only release. No code changes.
