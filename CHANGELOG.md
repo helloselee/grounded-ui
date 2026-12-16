@@ -3,7 +3,7 @@
 All notable changes to Grounded UI are documented here. Each package also has its own `CHANGELOG.md`. The project
 follows [Semantic Versioning](https://semver.org).
 
-## 1.1.0 (2026-12-15)
+## 1.1.0 (2026-12-16)
 
 Feature release: new exports, a demos entry and two Table additions in `@grounded-ui/ui`. No breaking changes.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (2026-12-15)
+## 1.1.0 (2026-12-16)
 
 Feature release. No breaking changes.
 

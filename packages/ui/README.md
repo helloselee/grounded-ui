@@ -118,7 +118,7 @@ not production UI: use them to stage a demo, and build your own app's shell with
 | `ExampleSideNav`                       | An `AppSideNav` with the example screens: Home and Inbox, then a Settings section. Takes `active`, `href` and `label`.                                               |
 | `ExampleScreen`, `ExampleHref` (types) | A screen name, and the function that turns one into a link (`href`, default `#/app/<screen>`).                                                                       |
 
-Their classes are covered by `@grounded-ui/ui/styles.css`: no extra stylesheet.
+Their classes are covered by `@grounded-ui/ui/styles.css`: no extra stylesheet. The contents of `@grounded-ui/ui/demos` may change in minor releases; only the import path is kept stable.
 
 ## Requirements
 
