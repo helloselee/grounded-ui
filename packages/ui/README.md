@@ -53,8 +53,9 @@ Dark mode: `class="dark"` or `data-theme="dark"` on an ancestor. Rebrand: `data-
 
 | Entry                        | Contents                                                                            |
 | ---------------------------- | ----------------------------------------------------------------------------------- |
-| `@grounded-ui/ui`            | The components below, their prop types, `cn`                                        |
+| `@grounded-ui/ui`            | The components below, their prop types, `cn`, `colorTransition`, `focusRing`        |
 | `@grounded-ui/ui/styles.css` | Tokens, the Tailwind v4 theme and the component styles; makes Tailwind scan `dist/` |
+| `@grounded-ui/ui/demos`      | Example helpers for playgrounds and pattern demos, see [Demos](#demos)              |
 
 | Component   | Exports                                                                                                                                                                                     |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,6 +86,39 @@ Dark mode: `class="dark"` or `data-theme="dark"` on an ancestor. Rebrand: `data-
 
 Every component also exports its `…Props` type and its size / variant types (for example `ButtonProps`,
 `ButtonSize`, `ButtonVariant`).
+
+### Class helpers
+
+Two class strings the components share, for your own elements. Compose them with `cn`:
+
+- `focusRing`: the keyboard focus ring (a `focus-visible:` outline in the focus-ring color, offset from the element),
+  so a custom link or control gets the same focus style as the components.
+- `colorTransition`: the color transition the components use on hover and focus (`transition-colors` on the fast
+  duration token, off under `prefers-reduced-motion`).
+
+```tsx
+import { cn, colorTransition, focusRing } from "@grounded-ui/ui";
+
+<a href="/" className={cn("rounded-sm text-fg-default hover:text-fg-muted", colorTransition, focusRing)}>
+  Acme
+</a>;
+```
+
+### Demos
+
+`@grounded-ui/ui/demos` holds the example helpers used by playgrounds and copy-in pattern demos. They are examples,
+not production UI: use them to stage a demo, and build your own app's shell with the components.
+
+| Export                                 | What it is                                                                                                                                                           |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DemoGroup`                            | A titled section (h3, optional description) around one demo.                                                                                                         |
+| `DemoStack`                            | A vertical stack of `DemoGroup`s.                                                                                                                                    |
+| `EXAMPLE_SCREENS`                      | The example app's screens (`home`, `inbox`, `profile`, `notifications`, `security`, `members`, `billing`) with their label and icon.                                 |
+| `ExampleTopBar`                        | An `AppTopBar` filled in: the Acme brand link, search (a dialog below `sm`), help, notifications and the account menu. Takes `href` and the other `AppTopBar` props. |
+| `ExampleSideNav`                       | An `AppSideNav` with the example screens: Home and Inbox, then a Settings section. Takes `active`, `href` and `label`.                                               |
+| `ExampleScreen`, `ExampleHref` (types) | A screen name, and the function that turns one into a link (`href`, default `#/app/<screen>`).                                                                       |
+
+Their classes are covered by `@grounded-ui/ui/styles.css`: no extra stylesheet. The contents of `@grounded-ui/ui/demos` may change in minor releases; only the import path is kept stable.
 
 ## Requirements
 

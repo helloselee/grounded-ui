@@ -49,7 +49,9 @@ Light and dark themes ship in the tokens; switch with `data-theme="dark"` (or `c
 | Textarea   | `Textarea`                                                                                                       |
 | Toast      | `Toast`, `Toaster`, `ToastProvider`, `ToastViewport`, `useToast`                                                 |
 
-`@grounded-ui/ui` also exports `cn`, a `clsx` + `tailwind-merge` helper that knows the Grounded UI theme.
+`@grounded-ui/ui` also exports `cn`, a `clsx` + `tailwind-merge` helper that knows the Grounded UI theme, and the
+shared `focusRing` and `colorTransition` class strings. `@grounded-ui/ui/demos` holds example helpers for playgrounds
+and pattern demos (not production UI), see the [package README](packages/ui/README.md#demos).
 
 ## Install
 

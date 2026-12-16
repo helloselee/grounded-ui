@@ -12,7 +12,8 @@ export type TableSize = "md" | "sm";
 export type TableVariant = "outline" | "plain";
 export type TableHeadAlign = "left" | "right";
 export type TableSort = "none" | "asc" | "desc";
-export type TableCellKind = "text" | "numeric" | "badge" | "actions" | "progress";
+/** `rich` (code only): block content laid out by the host (lists, badges, inline code, links, wrapped text). */
+export type TableCellKind = "text" | "numeric" | "badge" | "actions" | "progress" | "rich";
 export type TableCellState = "default" | "loading" | "error" | "edited";
 
 /** Lets a `TableCaption` name the table's scroll region. */
@@ -38,22 +39,97 @@ const containerVariant: Record<TableVariant, string> = {
 /** The scroll region's name when the table has no `aria-label`, `aria-labelledby` or `TableCaption`. */
 const DEFAULT_REGION_LABEL = "Table";
 
+/** Which inline edges of the scroll region hide table content (both false when the table fits). */
+type TableOverflow = { start: boolean; end: boolean };
+const NO_OVERFLOW: TableOverflow = { start: false, end: false };
+
+/**
+ * The two fades that show a wide table scrolls. They are grid items in the same cell as the
+ * table and `sticky` to its inline edges, so they stay at the scrollport's edges while the table scrolls under them,
+ * without an extra wrapper around the scroll region (`[data-slot=table-container]` must stay the scroll element and
+ * the `<table>`'s direct parent). Each is `opacity-0` until the container carries its `data-overflow-*` attribute.
+ * Decorative: `aria-hidden`, no pointer events, no selection.
+ *
+ * The fade is `bg/surface` → transparent in both variants: `outline` fills the region with it and `plain` is for a
+ * Card, which has the same fill. A Table can't know an arbitrary parent's colour, so on any other fill the fade shows
+ * the surface colour.
+ *
+ * Browsers paint an element's outline under its positioned descendants (Chromium and WebKit do; Firefox paints it on
+ * top), so a fade flush with the edge would hide the inner half of the region's inset focus ring. While the region has
+ * keyboard focus the fades step in by `space/2` on every side (the ring's own offset token): the ring is never covered,
+ * and at rest the fades still reach the frame.
+ */
+const scrollHint =
+  "pointer-events-none sticky col-start-1 row-start-1 w-32 select-none from-bg-surface to-transparent opacity-0 transition-opacity duration-fast ease-standard motion-reduce:transition-none [[data-slot=table-container]:focus-visible>&]:my-2";
+/** The opaque edge of each fade is the frame edge, in LTR and RTL alike. */
+const scrollHintEdge = {
+  start:
+    "start-0 justify-self-start bg-linear-to-r rtl:bg-linear-to-l [[data-overflow-start]>&]:opacity-100 [[data-slot=table-container]:focus-visible>&]:start-2",
+  end: "end-0 justify-self-end bg-linear-to-l rtl:bg-linear-to-r [[data-overflow-end]>&]:opacity-100 [[data-slot=table-container]:focus-visible>&]:end-2",
+};
+
 /**
  * Scrolls horizontally inside its container instead of breaking the page layout. The container is a focusable,
  * named region (`tabIndex={0}`, `role="region"`), so keyboard users can reach and scroll a table that overflows. Its
  * name is the table's `aria-labelledby` or `aria-label`, else its `TableCaption`, else "Table". `variant` sets the
- * container's frame and fill (`data-variant`).
+ * container's frame and fill (`data-variant`). While the table overflows, the boolean attributes `data-overflow-start` /
+ * `data-overflow-end` mark the edges that hide content and a fade shows at each of them.
  */
 export function Table({ variant = "outline", className, ...props }: TableProps) {
   const [captionId, setCaptionId] = React.useState<string | null>(null);
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const [overflow, setOverflow] = React.useState<TableOverflow>(NO_OVERFLOW);
   const labelledBy = props["aria-labelledby"] ?? (props["aria-label"] ? undefined : (captionId ?? undefined));
   const label = labelledBy ? undefined : (props["aria-label"] ?? DEFAULT_REGION_LABEL);
+
+  // Measured after paint, never in render, so server markup and the first client render agree (no attributes, no
+  // fades) and the hints appear once the browser knows the table's width.
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const update = () => {
+      const { scrollWidth, clientWidth, scrollLeft } = container;
+      // RTL browsers report scrollLeft as 0 at the start edge and negative when scrolled, so the absolute value is the
+      // distance from the inline start in both directions; start and end stay direction-agnostic.
+      const pos = Math.abs(scrollLeft);
+      const overflows = scrollWidth - clientWidth > 1;
+      const next: TableOverflow = {
+        start: overflows && pos > 1,
+        end: overflows && pos + clientWidth < scrollWidth - 1,
+      };
+      // Scroll events are frequent: only re-render when an edge changes.
+      setOverflow((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
+    };
+    update();
+    container.addEventListener("scroll", update, { passive: true });
+    // Both the viewport (the container) and the content (the table) can change width.
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(update);
+      observer.observe(container);
+      const table = container.querySelector(":scope > [data-slot=table]");
+      if (table) observer.observe(table);
+    } else {
+      window.addEventListener("resize", update);
+    }
+    return () => {
+      container.removeEventListener("scroll", update);
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
     <TableCaptionContext value={setCaptionId}>
       <TableVariantContext value={variant}>
         <div
+          ref={containerRef}
           data-slot="table-container"
           data-variant={variant}
+          // Boolean attributes, like Dialog's `data-overflow`: present with an empty value or absent, so
+          // `hasAttribute` and `[data-overflow-start]` selectors are the whole API (never "true" / "false").
+          data-overflow-start={overflow.start ? "" : undefined}
+          data-overflow-end={overflow.end ? "" : undefined}
           role="region"
           // A scroll container needs a tab stop so keyboard users can scroll it (WCAG 2.1.1, axe
           // scrollable-region-focusable); the rule only knows widgets.
@@ -63,8 +139,15 @@ export function Table({ variant = "outline", className, ...props }: TableProps) 
           aria-labelledby={labelledBy}
           // A header-only table (the body is empty) drops the header's divider too, so the frame's bottom edge is the
           // only line under it. The focus ring is inset, as a focusable TableRow's, so a clipping parent doesn't cut it.
+          // One `auto` grid track: it starts at the table's min-content width, grows with the free space and is then
+          // stretched to the container, so it is the container's width, or the table's min-content width when that is
+          // wider: exactly the width a block `w-full` table takes. (`minmax(100%, min-content)` would not do: a fixed
+          // 100% minimum pins the track at the container's width, since the min-content growth limit only applies to
+          // free space and there is none; the table then overflows its own track and the sticky hints drift with it.)
+          // The table and the two scroll hints share that cell, so the hints have the whole scrolled width to stick
+          // within (see `scrollHint`).
           className={cn(
-            "relative w-full overflow-x-auto [&:has(tbody:empty)_thead_th]:border-0",
+            "relative grid w-full grid-cols-[auto] overflow-x-auto [&:has(tbody:empty)_thead_th]:border-0",
             containerVariant[variant],
             focusRing,
             "focus-visible:-outline-offset-2",
@@ -72,9 +155,15 @@ export function Table({ variant = "outline", className, ...props }: TableProps) 
         >
           <table
             data-slot="table"
-            className={cn("w-full caption-bottom border-collapse text-left", className)}
+            className={cn("col-start-1 row-start-1 w-full caption-bottom border-collapse text-left", className)}
             {...props}
           />
+          <div
+            data-slot="table-scroll-hint-start"
+            aria-hidden="true"
+            className={cn(scrollHint, scrollHintEdge.start)}
+          />
+          <div data-slot="table-scroll-hint-end" aria-hidden="true" className={cn(scrollHint, scrollHintEdge.end)} />
         </div>
       </TableVariantContext>
     </TableCaptionContext>
@@ -231,12 +320,14 @@ type NoProgress = { value?: undefined; max?: undefined; valueText?: undefined; a
 /**
  * Valid kind × state combinations: text and numeric have every state; badge has no
  * `edited` (two badges read as two statuses); actions are static UI, so only `default` (disable them in a loading row);
- * progress is `default` or `loading` (a failed or edited percentage is reported elsewhere).
+ * progress is `default` or `loading` (a failed or edited percentage is reported elsewhere); rich is `default` or
+ * `loading` (block content has no single value to fail or edit).
  */
 type TableCellKindState =
   | ({ kind?: "text" | "numeric"; state?: TableCellState; children?: React.ReactNode } & NoProgress)
   | ({ kind: "badge"; state?: Exclude<TableCellState, "edited">; children?: React.ReactNode } & NoProgress)
   | ({ kind: "actions"; state?: "default"; children?: React.ReactNode } & NoProgress)
+  | ({ kind: "rich"; state?: "default" | "loading"; children?: React.ReactNode } & NoProgress)
   | (TableCellProgressCommon & {
       state?: "default";
       /** The current amount, clamped to 0…`max`. Required in the `default` state. */
@@ -291,12 +382,25 @@ const LOADING_BAR: Record<Exclude<TableCellKind, "actions">, string> = {
   numeric: "w-[4rem]",
   badge: "w-[3.5rem]",
   progress: "w-full",
+  rich: "w-[7.5rem]",
+};
+
+/**
+ * A rich cell holds block content, so it sits at the top of the row, wraps, and pads itself vertically (the other kinds
+ * centre one line in the row height, which stays as a minimum here). Only in the `default` state: a loading rich cell
+ * shows one Skeleton bar, which must sit where a loading text cell's does, so it keeps the text cell's layout.
+ */
+const richCell: Record<TableSize, string> = {
+  md: "align-top whitespace-normal py-12",
+  sm: "align-top whitespace-normal py-8",
 };
 
 /**
  * One value of a record. Cells have no fill (the row's hover shows through) and a bottom border `border/default`.
  * Text truncates to one line: pass the full value as `title`. When a retry succeeds while its IconButton has focus,
  * the button goes away with the error, so focus moves to the cell (`tabIndex=-1`) instead of falling to `<body>`.
+ * `kind="rich"` renders its children as given, directly in the cell: the host (your app's own styles) lays out the
+ * lists and blocks inside it.
  */
 export function TableCell({
   kind = "text",
@@ -425,6 +529,11 @@ export function TableCell({
     content = children;
   }
 
+  // Rich content is a direct child of the cell: a host styles blocks and lists by their `td` / `th` parent (for
+  // example `td > * + *` gaps between them), and the flex wrapper would lay blocks out in a row. The rich layout
+  // (`richCell`) goes with it: a loading rich cell is laid out like a loading text cell.
+  const unwrapped = kind === "rich" && state === "default";
+
   return (
     <Comp
       ref={setRef}
@@ -440,13 +549,18 @@ export function TableCell({
         "focus-visible:-outline-offset-2",
         size === "md" ? "text-body-md" : "text-body-sm",
         numeric ? "text-right text-numeric-md tabular-nums" : "text-left",
+        unwrapped && richCell[size],
         className,
       )}
       {...props}
     >
-      <div className={cn("flex min-w-0 items-center gap-8", (numeric || kind === "actions") && "justify-end")}>
-        {content}
-      </div>
+      {unwrapped ? (
+        content
+      ) : (
+        <div className={cn("flex min-w-0 items-center gap-8", (numeric || kind === "actions") && "justify-end")}>
+          {content}
+        </div>
+      )}
     </Comp>
   );
 }
