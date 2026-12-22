@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (2026-12-22)
+
+Softer default borders.
+
+- `color/border/default` moves from `neutral/6` to `neutral/5` in light and dark (default brand stone: light
+  `#ded9d5` → `#e9e5e2`, dark `#3d3a37` → `#33312f`), softening card, table and divider outlines.
+- `color/border/strong` stays `neutral/8`, so form controls keep their 3:1 boundary. `color/bg/track` is unchanged.
+
 ## 1.1.0 (2026-12-16)
 
 No changes; version bump only, released in lockstep with `@grounded-ui/ui` 1.1.0.

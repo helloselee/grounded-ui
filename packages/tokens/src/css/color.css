@@ -2093,7 +2093,7 @@
   --color-fg-default: var(--color-neutral-12);
   --color-fg-muted: var(--color-neutral-11);
   --color-fg-disabled: var(--color-neutral-8);
-  --color-border-default: var(--color-neutral-6);
+  --color-border-default: var(--color-neutral-5);
   --color-border-strong: var(--color-neutral-8);
   --color-primary: var(--color-brand-9);
   --color-primary-foreground: var(--color-brand-contrast);
@@ -2138,7 +2138,7 @@
   --color-fg-default: var(--color-neutral-dark-12);
   --color-fg-muted: var(--color-neutral-dark-11);
   --color-fg-disabled: var(--color-neutral-dark-8);
-  --color-border-default: var(--color-neutral-dark-6);
+  --color-border-default: var(--color-neutral-dark-5);
   --color-border-strong: var(--color-neutral-dark-8);
   --color-primary: var(--color-brand-dark-9);
   --color-primary-foreground: var(--color-brand-dark-contrast);
