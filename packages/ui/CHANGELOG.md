@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (2026-12-22)
+
+No code changes; version bump only, released in lockstep with `@grounded-ui/tokens` 1.1.1.
+
+- Picks up the softer `color/border/default` (`neutral/5`) from `@grounded-ui/tokens` 1.1.1 through the
+  `--color-border-default` CSS variable.
+
 ## 1.1.0 (2026-12-16)
 
 Feature release. No breaking changes.
